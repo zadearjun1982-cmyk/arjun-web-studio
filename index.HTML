@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlowAura Unisex Salon & Studio | Hair, Skin & Bridal</title>
+    <style>
+        :root {
+            --primary: #be185d;
+            --primary-dark: #9d174d;
+            --accent: #d97706;
+            --bg: #fdf2f8;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #fbcfe8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .offer-bar {
+            background: #831843;
+            color: #fce7f3;
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo small {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            padding: 64px 6%;
+            background: linear-gradient(135deg, #fce7f3 0%, #fffbeb 100%);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fbcfe8;
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 44px);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 24px;
+            max-width: 540px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-wa {
+            background: #16a34a;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .btn-wa:hover {
+            background: #15803d;
+        }
+
+        .studio-card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px rgba(190, 24, 93, 0.06);
+        }
+
+        .studio-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .s-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #fce7f3;
+            font-size: 14px;
+        }
+
+        .s-row:last-child {
+            border-bottom: none;
+        }
+
+        section {
+            padding: 56px 6%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .srv-card {
+            background: var(--card);
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        .srv-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(190, 24, 93, 0.08);
+        }
+
+        .srv-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .srv-card h3 {
+            font-size: 18px;
+            margin: 6px 0 8px;
+        }
+
+        .srv-card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .srv-meta {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #fce7f3;
+        }
+
+        /* Combo Builder & Form */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .box {
+            background: var(--card);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .box h3 {
+            margin-bottom: 14px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .check-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid #fce7f3;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .check-row input {
+            margin-right: 10px;
+            accent-color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .summary-box {
+            background: #fdf2f8;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 14px;
+        }
+
+        .sum-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .sum-total {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #1f2937;
+            color: #d1d5db;
+            text-align: center;
+            padding: 24px 6%;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+
+            .hero,
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="offer-bar">
+        Combo Offer: Select Any 2+ Services & Get Flat 15% OFF Automatically!
+    </div>
+
+    <header>
+        <div class="logo">
+            GlowAura Salon
+            <small>Hair Styling • Skin Care • Bridal & Groom Studio</small>
+        </div>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#combo">Combo Builder</a>
+            <a href="#book">Book Slot</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <span class="badge">Certified Stylists • Premium Products</span>
+            <h1>Look Fresh, Confident & Camera-Ready Every Single Day</h1>
+            <p>From precision haircuts and keratin spa to hydra-facials and bridal makeovers—build your custom combo and
+                book your chair on WhatsApp.</p>
+            <a href="#combo" class="btn">Build Custom Combo & Book</a>
+        </div>
+        <div class="studio-card">
+            <h3>Salon Timings & Info</h3>
+            <div class="s-row"><span>Tuesday – Sunday</span><strong>10:00 AM – 9:00 PM</strong></div>
+            <div class="s-row"><span>Monday</span><strong>11:00 AM – 7:00 PM</strong></div>
+            <div class="s-row"><span>Bridal Trial</span><strong>Prior Appointment</strong></div>
+            <div class="s-row"><span>Booking Desk</span><strong>+91 98220 00000</strong></div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title">
+            <h2>Signature Salon Services</h2>
+            <p>Explore transparent pricing and session duration across categories</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filterServices('all', this)">All Services</button>
+            <button class="tab-btn" onclick="filterServices('hair', this)">Hair & Spa</button>
+            <button class="tab-btn" onclick="filterServices('skin', this)">Skin & Facial</button>
+            <button class="tab-btn" onclick="filterServices('bridal', this)">Bridal & Grooming</button>
+        </div>
+
+        <div class="grid" id="serviceGrid"></div>
+    </section>
+
+    <section id="combo" style="background: #fce7f3;">
+        <div class="section-title">
+            <h2>Custom Combo Builder & Instant Booking</h2>
+            <p>Pick 2 or more services to unlock automatic 15% Combo Discount</p>
+        </div>
+
+        <div class="two-col">
+            <!-- Combo Calculator -->
+            <div class="box">
+                <h3>1. Select Your Services</h3>
+                <div id="comboList"></div>
+                <div class="summary-box">
+                    <div class="sum-line"><span>Subtotal:</span><strong id="subTotal">₹0</strong></div>
+                    <div class="sum-line"><span>Combo Discount (15% on 2+):</span><strong id="discAmt"
+                            style="color:#16a34a;">- ₹0</strong></div>
+                    <div class="sum-line sum-total"><span>Final Payable:</span><span id="finalTotal">₹0</span></div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Booking -->
+            <div class="box" id="book">
+                <h3>2. Book Chair Slot on WhatsApp</h3>
+                <form onsubmit="bookSalonWA(event)">
+                    <div class="form-group">
+                        <label>Your Full Name *</label>
+                        <input type="text" id="cName" placeholder="e.g., Ananya Kulkarni" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date *</label>
+                        <input type="date" id="cDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time Slot *</label>
+                        <select id="cTime" required>
+                            <option value="Morning (10:30 AM - 1:30 PM)">Morning (10:30 AM - 1:30 PM)</option>
+                            <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
+                            <option value="Evening (5:30 PM - 8:30 PM)">Evening (5:30 PM - 8:30 PM)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-wa">Confirm Appointment on WhatsApp ↗</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 GlowAura Unisex Salon & Studio • Style • Care • Confidence
+    </footer>
+
+    <script>
+        const services = [
+            { id: 1, cat: 'hair', tag: 'Hair Care', name: 'Advanced Haircut & Blow-Dry', desc: 'Face-shape consultation, precision cut, hair wash & styling.', time: '45 Mins', price: 500 },
+            { id: 2, cat: 'hair', tag: 'Hair Spa', name: 'Moroccan Argan Hair Spa', desc: 'Deep nourishment therapy for frizz-free, shiny and strong hair.', time: '60 Mins', price: 1200 },
+            { id: 3, cat: 'skin', tag: 'Skin Glow', name: 'O3+ Radiance Hydra Facial', desc: 'Deep pore cleansing, tan removal & instant party glow.', time: '60 Mins', price: 1800 },
+            { id: 4, cat: 'skin', tag: 'Detan Care', name: 'Organic Fruit Cleanup & Detan', desc: 'Gentle exfoliation and hydration for fresh, clear skin.', time: '40 Mins', price: 800 },
+            { id: 5, cat: 'bridal', tag: 'Party & Bridal', name: 'HD Party / Engagement Makeup', desc: 'Long-lasting waterproof HD makeup with hairstyling & draping.', time: '2 Hours', price: 3500 },
+            { id: 6, cat: 'bridal', tag: 'Groom Special', name: 'Complete Groom Makeover Package', desc: 'Hair styling, beard sculpting, gold facial & manicure.', time: '2.5 Hours', price: 2800 }
+        ];
+
+        function renderServices(filter = 'all') {
+            const grid = document.getElementById('serviceGrid');
+            const list = filter === 'all' ? services : services.filter(s => s.cat === filter);
+            grid.innerHTML = list.map(s => `
+        <div class="srv-card">
+          <span class="srv-tag">${s.tag}</span>
+          <h3>${s.name}</h3>
+          <p>${s.desc}</p>
+          <div class="srv-meta">
+            <span>⏱ ${s.time}</span>
+            <span style="color:var(--primary);">₹${s.price.toLocaleString('en-IN')}</span>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        function filterServices(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderServices(cat);
+        }
+
+        function renderComboList() {
+            const box = document.getElementById('comboList');
+            box.innerHTML = services.map(s => `
+        <label class="check-row">
+          <span><input type="checkbox" value="${s.price}" data-name="${s.name}" onchange="calcCombo()" /> ${s.name}</span>
+          <strong>₹${s.price.toLocaleString('en-IN')}</strong>
+        </label>
+      `).join('');
+        }
+
+        function calcCombo() {
+            const checked = document.querySelectorAll('#comboList input:checked');
+            let sub = 0;
+            checked.forEach(c => sub += Number(c.value));
+            const discount = checked.length >= 2 ? Math.round(sub * 0.15) : 0;
+            const finalAmt = sub - discount;
+
+            document.getElementById('subTotal').textContent = '₹' + sub.toLocaleString('en-IN');
+            document.getElementById('discAmt').textContent = '- ₹' + discount.toLocaleString('en-IN');
+            document.getElementById('finalTotal').textContent = '₹' + finalAmt.toLocaleString('en-IN');
+        }
+
+        function bookSalonWA(e) {
+            e.preventDefault();
+            const name = document.getElementById('cName').value.trim();
+            const date = document.getElementById('cDate').value;
+            const time = document.getElementById('cTime').value;
+            const checked = document.querySelectorAll('#comboList input:checked');
+
+            let selectedNames = [];
+            checked.forEach(c => selectedNames.push(c.dataset.name));
+            const srvList = selectedNames.length > 0 ? selectedNames.join(', ') : 'General Consultation / Haircut';
+            const total = document.getElementById('finalTotal').textContent;
+
+            const msg = `Hello GlowAura Salon,%0A%0AI want to book an appointment:%0A• *Name:* ${name}%0A• *Services:* ${srvList}%0A• *Estimated Bill:* ${total}%0A• *Date:* ${date}%0A• *Time Slot:* ${time}`;
+            window.open(`https://wa.me{msg}`, '_blank');
+        }
+
+        renderServices();
+        renderComboList();
+    </script>
+</body>
+
+</html>
