@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice & Tandoor Kitchen | Authentic Dining & Direct Delivery</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --gold: #d97706;
+      --bg: #fffbeb;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      background: #450a0a;
+      color: #fef3c7;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .logo small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 60px 6%;
+      background: linear-gradient(135deg, #fef2f2 0%, #fef3c7 100%);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+    }
+
+    .hours-box {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .hours-box h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #fef3c7;
+      font-size: 14px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    section {
+      padding: 56px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .dish-card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dish-type {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .dish-card h3 {
+      font-size: 17px;
+      margin: 4px 0 6px;
+    }
+
+    .dish-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .dish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .add-btn {
+      background: #fef2f2;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 5px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Live Order Cart */
+    .cart-box,
+    .reserve-box {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #fef3c7;
+      font-size: 14px;
+    }
+
+    .qty-btn {
+      background: #fee2e2;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 0 4px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 16px 0;
+      padding-top: 10px;
+      border-top: 2px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e7e5e4;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #1c1917;
+      color: #a8a29e;
+      text-align: center;
+      padding: 24px 6%;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+
+      .hero,
+      .menu-layout {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    Order Direct & Save 20% vs Delivery Apps • Free Home Delivery Above ₹399!
+  </div>
+
+  <header>
+    <div class="logo">
+      Spice & Tandoor Kitchen
+      <small>Family Restaurant & Tandoori Grill • Pure Taste</small>
+    </div>
+    <nav>
+      <a href="#menu">Order Menu</a>
+      <a href="#reserve">Book a Table</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="badge">Freshly Cooked • Hygienic Kitchen</span>
+      <h1>Authentic North Indian & Tandoori Flavors Delivered Hot</h1>
+      <p>Pick your favorite dishes from our interactive menu and send your order directly on WhatsApp—zero app
+        commission, faster delivery!</p>
+      <a href="#menu" class="btn">Explore Menu & Order Now</a>
+    </div>
+    <div class="hours-box">
+      <h3>Restaurant Hours & Info</h3>
+      <div class="row"><span>Lunch Hours</span><strong>12:00 PM – 3:30 PM</strong></div>
+      <div class="row"><span>Dinner Hours</span><strong>7:00 PM – 11:30 PM</strong></div>
+      <div class="row"><span>Family AC Dining</span><strong>Available (60 Seats)</strong></div>
+      <div class="row"><span>Direct Order Line</span><strong>+91 98220 00000</strong></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-title">
+      <h2>Interactive Food Menu</h2>
+      <p>Filter categories and click "+ Add" to build your direct WhatsApp order</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">All Dishes</button>
+      <button class="tab-btn" onclick="filterMenu('starters', this)">Starters</button>
+      <button class="tab-btn" onclick="filterMenu('main', this)">Main Course</button>
+      <button class="tab-btn" onclick="filterMenu('biryani', this)">Biryani & Breads</button>
+    </div>
+
+    <div class="menu-layout">
+      <div class="menu-grid" id="menuGrid"></div>
+
+      <!-- Live WhatsApp Cart -->
+      <div class="cart-box">
+        <h3 style="color:var(--primary); margin-bottom:12px;">Your Order Bag</h3>
+        <div id="cartItems">
+          <p style="color:var(--muted); font-size:14px;">No items added yet. Click "+ Add" on any dish!</p>
+        </div>
+        <div class="cart-total">
+          <span>Total Bill:</span>
+          <span id="cartTotal" style="color:var(--primary);">₹0</span>
+        </div>
+        <div class="form-group">
+          <input type="text" id="custName" placeholder="Your Name *" />
+        </div>
+        <div class="form-group">
+          <input type="text" id="custAddr" placeholder="Delivery Address / Table No. *" />
+        </div>
+        <button class="btn btn-wa" onclick="placeWhatsAppOrder()">Send Order on WhatsApp ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve" style="background: #fef3c7;">
+    <div class="section-title">
+      <h2>Reserve a Family Table</h2>
+      <p>Skip the weekend waiting line—book your table in 10 seconds</p>
+    </div>
+    <div class="reserve-box" style="max-width: 560px; margin: 0 auto;">
+      <form onsubmit="bookTableWA(event)">
+        <div class="form-group">
+          <label>Guest Name *</label>
+          <input type="text" id="tName" placeholder="e.g., Kulkarni Family" required />
+        </div>
+        <div class="form-group">
+          <label>Number of Guests *</label>
+          <select id="tGuests" required>
+            <option value="2 Guests">2 Guests</option>
+            <option value="4 Guests (Family Table)">4 Guests (Family Table)</option>
+            <option value="6+ Guests (Group Dining)">6+ Guests (Group Dining)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date & Dinner/Lunch Slot *</label>
+          <input type="text" id="tTime" placeholder="e.g., Tonight at 8:30 PM" required />
+        </div>
+        <button type="submit" class="btn btn-wa">Confirm Table on WhatsApp ↗</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Spice & Tandoor Kitchen • Authentic Taste, Direct Delivery
+  </footer>
+
+  <script>
+    const dishes = [
+      { id: 1, cat: 'starters', type: 'Starter • Veg', name: 'Paneer Tikka Angara', desc: 'Charcoal-grilled cottage cheese cubes marinated in yogurt & spices.', price: 240 }, { id: 2, cat: 'starters', type: 'Starter • Crispy', name: 'Veg Crispy Corn & Pepper', desc: 'Golden fried sweet corn tossed with spring onions and crushed pepper.', price: 190 },
+      { id: 3, cat: 'main', type: 'Main Course', name: 'Paneer Butter Masala', desc: 'Rich creamy tomato gravy with soft malai paneer cubes.', price: 260 },
+      { id: 4, cat: 'main', type: 'Main Course', name: 'Dal Tadka Lasooni', desc: 'Yellow lentils tempered with roasted garlic, cumin, and ghee.', price: 180 },
+      { id: 5, cat: 'biryani', type: 'Biryani', name: 'Hyderabadi Dum Biryani', desc: 'Aromatic basmati rice slow-cooked with saffron, herbs & raita.', price: 250 },
+      { id: 6, cat: 'biryani', type: 'Tandoor Bread', name: 'Butter Garlic Naan (2 Pcs)', desc: 'Soft tandoori naan brushed with fresh butter and minced garlic.', price: 90 }
+    ];
+
+    let cart = {};
+
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menuGrid');
+      const list = filter === 'all' ? dishes : dishes.filter(d => d.cat === filter);
+      grid.innerHTML = list.map(d => `
+        <div class="dish-card">
+          <div>
+            <span class="dish-type">${d.type}</span>
+            <h3>${d.name}</h3>
+            <p>${d.desc}</p>
+          </div>
+          <div class="dish-footer">
+            <strong>₹${d.price}</strong>
+            <button class="add-btn" onclick="addToCart(${d.id})">+ Add</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(cat);
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cartItems');
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted); font-size:14px;">No items added yet. Click "+ Add" on any dish!</p>';
+        document.getElementById('cartTotal').textContent = '₹0';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = keys.map(id => {
+        const dish = dishes.find(d => d.id == id);
+        const qty = cart[id];
+        total += dish.price * qty;
+        return `
+          <div class="cart-item">
+            <span>${dish.name} (₹${dish.price})</span>
+            <div>
+              <button class="qty-btn" onclick="changeQty(${id}, -1)">-</button>
+              <strong>${qty}</strong>
+              <button class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').textContent = '₹' + total;
+    }
+
+    function placeWhatsAppOrder() {
+      const keys = Object.keys(cart);
+      if (keys.length === 0) return alert('Please add at least one dish to your order!');
+      const name = document.getElementById('custName').value.trim();
+      const addr = document.getElementById('custAddr').value.trim();
+      if (!name || !addr) return alert('Please enter your Name and Address!');
+
+      let itemsText = '';
+      let total = 0;
+      keys.forEach(id => {
+        const dish = dishes.find(d => d.id == id);
+        const qty = cart[id];
+        total += dish.price * qty;
+        itemsText += `• ${dish.name} x ${qty} = ₹${dish.price * qty}%0A`;
+      });
+
+      const msg = `Hello Spice & Tandoor Kitchen,%0A%0AI want to place a food order:%0A${itemsText}%0A*Total Bill:* ₹${total}%0A*Name:* ${name}%0A*Address/Table:* ${addr}`;
+      window.open(`https://wa.me{msg}`, '_blank');
+    }
+
+    function bookTableWA(e) {
+      e.preventDefault();
+      const name = document.getElementById('tName').value.trim();
+      const guests = document.getElementById('tGuests').value;
+      const time = document.getElementById('tTime').value.trim();
+      const msg = `Hello Spice & Tandoor Kitchen,%0A%0AI would like to reserve a table:%0A• *Guest Name:* ${name}%0A• *Party Size:* ${guests}%0A• *Date & Time:* ${time}`;
+      window.open(`https://wa.me{msg}`, '_blank');
+    }
+
+    renderMenu();
+  </script>
+</body>
+
+</html>
