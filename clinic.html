@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmileCare Dental & Implant Center | Painless Dental Care</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Top Bar */
+        .topbar {
+            background: #0f172a;
+            color: #fff;
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .topbar span {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            max-width: 1140px;
+            margin: auto;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background: var(--primary);
+            color: #fff !important;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1140px;
+            margin: auto;
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+            margin-bottom: 26px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .stat-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        .stat-box h3 {
+            font-size: 22px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-box p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Doctor Card */
+        .doc-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.08);
+        }
+
+        .doc-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .doc-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #e0f2fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .doc-header h3 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .doc-header p {
+            font-size: 13px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .doc-list {
+            list-style: none;
+            margin-top: 14px;
+        }
+
+        .doc-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .doc-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Section */
+        .section {
+            max-width: 1140px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+
+        .sec-title {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .sec-title h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .sec-title p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Treatments Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .treat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            transition: transform 0.2s;
+        }
+
+        .treat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .treat-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .treat-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .treat-card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: #f0f9ff;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Calculator & Booking Split */
+        .split-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .calc-panel,
+        .book-panel {
+            padding: 10px;
+        }
+
+        .panel-title {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .panel-sub {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .check-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .check-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .total-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-box span {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .total-box strong {
+            font-size: 24px;
+            color: var(--primary-dark);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-wa {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-wa:hover {
+            background: #059669;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 26px 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 850px) {
+
+            .hero,
+            .grid-3,
+            .split-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .nav-links a:not(.btn-nav) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        🏥 Painless Laser Dentistry • <span>Open Mon–Sun: 10:00 AM – 9:00 PM</span> • Emergency Dental Care Available
+    </div>
+
+    <header>
+        <div class="nav">
+            <div class="logo">🦷 SmileCare <span>Dental & Implant Center</span></div>
+            <div class="nav-links">
+                <a href="#treatments">Treatments</a>
+                <a href="#calculator">Cost Estimator</a>
+                <a href="#book" class="btn-nav">Book Appointment ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <div class="badge">⭐ 4.9★ Rated Dental Hospital • 100% Sterilized & Painless</div>
+            <h1>Healthy, Confident Smiles With <span>Advanced Painless Care</span></h1>
+            <p>From single-sitting Root Canal and Dental Implants to Teeth Whitening and Braces—experienced dental
+                specialists with modern digital X-ray & laser technology.</p>
+            <div class="hero-btns">
+                <a href="#book" class="btn-primary">Book WhatsApp Appointment</a>
+                <a href="#calculator" class="btn-outline">Estimate Treatment Cost</a>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <h3>12+ Yrs</h3>
+                    <p>Clinical Experience</p>
+                </div>
+                <div class="stat-box">
+                    <h3>8,500+</h3>
+                    <p>Happy Smiles Treated</p>
+                </div>
+                <div class="stat-box">
+                    <h3>100%</h3>
+                    <p>Painless Laser Tech</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="doc-card">
+            <div class="doc-header">
+                <div class="doc-avatar">👨‍⚕️</div>
+                <div>
+                    <h3>Dr. Siddharth Deshmukh</h3>
+                    <p>BDS, MDS (Prosthodontics & Implantologist)</p>
+                </div>
+            </div>
+            <p style="font-size:14px; color:#475569;">Specialized in painless single-sitting RCT, full-mouth
+                rehabilitation, and cosmetic smile designing.</p>
+            <ul class="doc-list">
+                <li>✔ Digital OPG X-Ray & Intraoral Camera</li>
+                <li>✔ 7-Step Autoclave Sterilization Protocol</li>
+                <li>✔ Zero-Wait Prior Appointment Slots</li>
+                <li>✔ Easy 0% EMI Available on Implants & Braces</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="treatments">
+        <div class="sec-title">
+            <h2>Our Specialized Dental Treatments</h2>
+            <p>Transparent pricing with modern painless dental care for your entire family</p>
+        </div>
+        <div class="grid-3">
+            <div class="treat-card">
+                <div class="treat-icon">🦷</div>
+                <h3>Single-Sitting Root Canal</h3>
+                <p>Painless rotary endodontics to save infected teeth in just one comfortable visit.</p>
+                <span class="price-tag">Starts at ₹3,500</span>
+            </div>
+            <div class="treat-card">
+                <div class="treat-icon">🔩</div>
+                <h3>Permanent Dental Implants</h3>
+                <p>Titanium & Swiss implants that look, feel, and function just like natural teeth.</p>
+                <span class="price-tag">Starts at ₹18,000</span>
+            </div>
+            <div class="treat-card">
+                <div class="treat-icon">😁</div>
+                <h3>Braces & Invisible Aligners</h3>
+                <p>Metal, ceramic, and clear aligners to straighten teeth at any age comfortably.</p>
+                <span class="price-tag">Starts at ₹22,000</span>
+            </div>
+            <div class="treat-card">
+                <div class="treat-icon">✨</div>
+                <h3>Laser Teeth Whitening</h3>
+                <p>Get 4–6 shades brighter smile in 45 minutes without enamel sensitivity.</p>
+                <span class="price-tag">Starts at ₹4,000</span>
+            </div>
+            <div class="treat-card">
+                <div class="treat-icon">🛡️</div>
+                <h3>Scaling & Gum Care</h3>
+                <p>Ultrasonic plaque & tartar removal to stop bleeding gums and bad breath.</p>
+                <span class="price-tag">Starts at ₹800</span>
+            </div>
+            <div class="treat-card">
+                <div class="treat-icon">👶</div>
+                <h3>Kids Pediatric Dentistry</h3>
+                <p>Gentle cavity fillings, fluoride protection, and painless milk-tooth care.</p>
+                <span class="price-tag">Starts at ₹600</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="calculator">
+        <div class="split-box">
+            <div class="calc-panel">
+                <div class="panel-title">1. Instant Treatment Cost Estimator</div>
+                <div class="panel-sub">Select treatments below to check approximate clinic estimate</div>
+
+                <label class="check-item">
+                    <span>General Consultation & Digital X-Ray</span>
+                    <input type="checkbox" class="treat-chk" value="300" checked onchange="calcTotal()">
+                </label>
+                <label class="check-item">
+                    <span>Ultrasonic Teeth Cleaning / Scaling (₹800)</span>
+                    <input type="checkbox" class="treat-chk" value="800" onchange="calcTotal()">
+                </label>
+                <label class="check-item">
+                    <span>Painless Tooth Filling (₹1,200)</span>
+                    <input type="checkbox" class="treat-chk" value="1200" onchange="calcTotal()">
+                </label>
+                <label class="check-item">
+                    <span>Single-Sitting Root Canal (₹3,500)</span>
+                    <input type="checkbox" class="treat-chk" value="3500" onchange="calcTotal()">
+                </label>
+                <label class="check-item">
+                    <span>Laser Teeth Whitening (₹4,000)</span>
+                    <input type="checkbox" class="treat-chk" value="4000" onchange="calcTotal()">
+                </label>
+
+                <div class="total-box">
+                    <span>Estimated Treatment Cost:</span>
+                    <strong id="totalAmount">₹300</strong>
+                </div>
+            </div>
+
+            <div class="book-panel" id="book">
+                <div class="panel-title">2. Book Priority Appointment</div>
+                <div class="panel-sub">Zero waiting time — confirm your clinic slot directly on WhatsApp</div>
+
+                <div class="form-group">
+                    <label>Patient Full Name *</label>
+                    <input type="text" id="pName" placeholder="Enter patient name" required />
+                </div>
+                <div class="form-group">
+                    <label>Select Treatment / Problem *</label>
+                    <select id="pTreat">
+                        <option>General Checkup & Toothache</option>
+                        <option>Root Canal Treatment (RCT)</option>
+                        <option>Teeth Cleaning / Scaling</option>
+                        <option>Dental Implants / Crown</option>
+                        <option>Braces / Clear Aligners</option>
+                        <option>Kids Dental Checkup</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date *</label>
+                    <input type="date" id="pDate" />
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time Slot *</label>
+                    <select id="pSlot">
+                        <option>Morning (10:30 AM - 1:30 PM)</option>
+                        <option>Evening (5:30 PM - 8:30 PM)</option>
+                    </select>
+                </div>
+
+                <button class="btn-wa" onclick="sendWhatsApp()">Confirm Slot on WhatsApp ↗</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <strong>SmileCare Dental & Implant Center</strong> • Main Road, Maharashtra • Demo Website Built by
+        <strong>Arjun Web Studio</strong>
+    </footer>
+
+    <script>
+        function calcTotal() {
+            let total = 0;
+            document.querySelectorAll('.treat-chk:checked').forEach(cb => {
+                total += parseInt(cb.value);
+            });
+            document.getElementById('totalAmount').innerText = '₹' + total.toLocaleString('en-IN');
+        }
+
+        function sendWhatsApp() {
+            const name = document.getElementById('pName').value.trim();
+            const treat = document.getElementById('pTreat').value;
+            const date = document.getElementById('pDate').value || 'Tomorrow';
+            const slot = document.getElementById('pSlot').value;
+            const est = document.getElementById('totalAmount').innerText;
+
+            if (!name) {
+                alert('Please enter Patient Name!');
+                return;
+            }
+            const msg = `Namaste Doctor! I want to book a dental appointment:%0A%0A*Patient Name:* ${name}%0A*Treatment:* ${treat}%0A*Preferred Date:* ${date}%0A*Time Slot:* ${slot}%0A*Selected Estimate:* ${est}`;
+            window.open(`https://wa.me{msg}`, '_blank');
+        }
+    </script>
+
+</body>
+
+</html>
