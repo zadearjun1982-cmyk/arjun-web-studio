@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IronPulse Fitness Studio | Transform Your Strength</title>
+    <style>
+        :root {
+            --bg: #090d16;
+            --card: #111827;
+            --card-light: #1f2937;
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --accent: #22c55e;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .top-strip {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        header {
+            background: rgba(9, 13, 22, 0.95);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav a {
+            margin-left: 22px;
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            padding: 70px 6%;
+            background: radial-gradient(circle at top right, #1e1b4b, #090d16 65%);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(249, 115, 22, 0.4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4.2vw, 46px);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 26px;
+            max-width: 540px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-wa {
+            background: var(--accent);
+            color: #052e16;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn-wa:hover {
+            background: #16a34a;
+            color: #fff;
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 26px;
+            border-radius: 16px;
+        }
+
+        .hero-card h3 {
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .timing-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .timing-row:last-child {
+            border-bottom: none;
+        }
+
+        section {
+            padding: 60px 6%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        /* Plans */
+        .billing-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .toggle-btn {
+            padding: 9px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--muted);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .plan-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 16px;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .plan-card.popular {
+            border-color: var(--primary);
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.15);
+        }
+
+        .pop-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 900;
+            margin: 12px 0;
+            color: #fff;
+        }
+
+        .price small {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .plan-card ul {
+            list-style: none;
+            margin: 16px 0 22px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .plan-card ul li {
+            padding: 6px 0;
+        }
+
+        /* BMI & Form Split */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 16px;
+        }
+
+        .box h3 {
+            margin-bottom: 16px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            background: var(--card-light);
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .bmi-output {
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--card-light);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        footer {
+            background: #05080f;
+            color: var(--muted);
+            text-align: center;
+            padding: 24px 6%;
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+
+            .hero,
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-strip">
+        LIMITED OFFER: Claim Your FREE 3-Day Gym & Cardio Trial Pass Today!
+    </div>
+
+    <header>
+        <div class="logo">IRON<span>PULSE</span></div>
+        <nav>
+            <a href="#plans">Memberships</a>
+            <a href="#bmi">BMI Calculator</a>
+            <a href="#trial">Free Trial Pass</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <span class="tag">UNISEX STRENGTH & CARDIO ARENA</span>
+            <h1>No Excuses. Build Real <span>Strength & Stamina</span></h1>
+            <p>Imported strength machines, dedicated CrossFit zone, certified transformation trainers, and personalized
+                diet guidance under one roof.</p>
+            <a href="#trial" class="btn">Get Free 3-Day Trial Pass</a>
+        </div>
+        <div class="hero-card">
+            <h3>Studio Timings & Batches</h3>
+            <div class="timing-row"><span>Morning Batch</span><strong>5:30 AM – 11:30 AM</strong></div>
+            <div class="timing-row"><span>Ladies Special Slot</span><strong>11:30 AM – 2:00 PM</strong></div>
+            <div class="timing-row"><span>Evening Batch</span><strong>4:30 PM – 10:30 PM</strong></div>
+            <div class="timing-row"><span>Sunday</span><strong>Open (7:00 AM – 12:00 PM)</strong></div>
+        </div>
+    </section>
+
+    <section id="plans">
+        <div class="section-title">
+            <h2>Flexible Membership Plans</h2>
+            <p>Switch duration to check transparent pricing with zero hidden fees</p>
+        </div>
+
+        <div class="billing-toggle">
+            <button class="toggle-btn active" onclick="setBilling('monthly', this)">Monthly</button>
+            <button class="toggle-btn" onclick="setBilling('quarterly', this)">Quarterly (Save 15%)</button>
+            <button class="toggle-btn" onclick="setBilling('yearly', this)">Annual (Save 35%)</button>
+        </div>
+
+        <div class="grid" id="plansGrid"></div>
+    </section>
+
+    <section id="bmi" style="background: #0d1322;">
+        <div class="section-title">
+            <h2>Check Your BMI & Book Free Trial</h2>
+            <p>Calculate your Body Mass Index and book your first workout session on WhatsApp</p>
+        </div>
+
+        <div class="two-col">
+            <!-- BMI Calculator -->
+            <div class="box">
+                <h3>1. Instant BMI & Goal Analyzer</h3>
+                <div class="form-group">
+                    <label>Your Weight (in kg) *</label>
+                    <input type="number" id="weightKg" value="65" min="25" max="250" oninput="calcBMI()" />
+                </div>
+                <div class="form-group">
+                    <label>Your Height (in cm) *</label>
+                    <input type="number" id="heightCm" value="172" min="100" max="230" oninput="calcBMI()" />
+                </div>
+                <div class="bmi-output">
+                    <div style="font-size: 14px; color: var(--muted);">Your BMI Score:</div>
+                    <div style="font-size: 28px; font-weight: 900; color: #fff;" id="bmiScore">22.0</div>
+                    <div style="font-weight: 700; color: var(--accent); margin-top: 4px;" id="bmiStatus">Healthy Weight
+                        • Recommended: Lean Muscle & Strength</div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Trial Form -->
+            <div class="box" id="trial">
+                <h3>2. Claim Free 3-Day Trial on WhatsApp</h3>
+                <form onsubmit="bookTrialWA(event)">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="gName" placeholder="e.g., Siddharth Shinde" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Primary Fitness Goal *</label>
+                        <select id="gGoal" required>
+                            <option value="Fat Loss & Cardio Conditioning">Fat Loss & Cardio Conditioning</option>
+                            <option value="Muscle Gain & Strength Training">Muscle Gain & Strength Training</option>
+                            <option value="General Fitness & Stamina">General Fitness & Stamina</option>
+                            <option value="Personal Transformation Coaching">Personal Transformation Coaching</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Workout Time *</label>
+                        <select id="gSlot" required>
+                            <option value="Morning (6:00 AM - 10:00 AM)">Morning (6:00 AM - 10:00 AM)</option>
+                            <option value="Ladies Special (11:30 AM - 2:00 PM)">Ladies Special (11:30 AM - 2:00 PM)
+                            </option>
+                            <option value="Evening (5:00 PM - 9:30 PM)">Evening (5:00 PM - 9:30 PM)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-wa">Get Free Trial Pass on WhatsApp ↗</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 IronPulse Fitness Studio • Strength • Cardio • CrossFit
+    </footer>
+
+    <script>
+        const pricingData = {
+            monthly: [
+                { name: 'Cardio & Floor Access', price: '₹1,200', period: '/ month', popular: false, features: ['Full Gym & Cardio Access', 'Locker & Shower Facility', 'General Trainer Support'] },
+                { name: 'Pro Transformation', price: '₹2,500', period: '/ month', popular: true, features: ['Everything in Basic', 'Custom Diet & Workout Chart', 'Weekly Body Composition Check'] },
+                { name: '1-on-1 Personal Training', price: '₹5,500', period: '/ month', popular: false, features: ['Dedicated Personal Coach', 'Daily Form & Rep Tracking', '100% Result Accountability'] }
+            ],
+            quarterly: [
+                { name: 'Cardio & Floor Access', price: '₹3,000', period: '/ 3 months', popular: false, features: ['Full Gym & Cardio Access', 'Locker & Shower Facility', 'General Trainer Support'] },
+                { name: 'Pro Transformation', price: '₹6,400', period: '/ 3 months', popular: true, features: ['Everything in Basic', 'Custom Diet & Workout Chart', 'Weekly Body Composition Check'] },
+                { name: '1-on-1 Personal Training', price: '₹14,000', period: '/ 3 months', popular: false, features: ['Dedicated Personal Coach', 'Daily Form & Rep Tracking', '100% Result Accountability'] }
+            ],
+            yearly: [
+                { name: 'Cardio & Floor Access', price: '₹9,500', period: '/ year', popular: false, features: ['Full Gym & Cardio Access', '2 Months Freeze Option', 'General Trainer Support'] },
+                { name: 'Pro Transformation', price: '₹18,500', period: '/ year', popular: true, features: ['Everything in Basic', 'Custom Diet & Workout Chart', 'Monthly Body Scan + Shaker'] },
+                { name: '1-on-1 Personal Training', price: '₹42,000', period: '/ year', popular: false, features: ['Dedicated Personal Coach', 'Daily Form & Rep Tracking', '100% Result Accountability'] }
+            ]
+        };
+
+        function setBilling(cycle, btn) {
+            document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderPlans(cycle);
+        }
+
+        function renderPlans(cycle = 'monthly') {
+            const grid = document.getElementById('plansGrid');
+            grid.innerHTML = pricingData[cycle].map(p => `
+        <div class="plan-card ${p.popular ? 'popular' : ''}">
+          ${p.popular ? '<span class="pop-badge">MOST POPULAR</span>' : ''}
+          <h3>${p.name}</h3>
+          <div class="price">${p.price} <small>${p.period}</small></div>
+          <ul>${p.features.map(f => `<li>✔ ${f}</li>`).join('')}</ul>
+          <a href="#trial" class="btn" style="width:100%; text-align:center;">Choose Plan</a>
+        </div>
+      `).join('');
+        }
+
+        function calcBMI() {
+            const w = Number(document.getElementById('weightKg').value);
+            const h = Number(document.getElementById('heightCm').value) / 100;
+            if (!w || !h) return;
+            const bmi = (w / (h * h)).toFixed(1);
+            document.getElementById('bmiScore').textContent = bmi;
+
+            let status = 'Healthy Weight • Recommended: Lean Muscle & Strength';
+            if (bmi < 18.5) status = 'Underweight • Recommended: Hypertrophy & Calorie Surplus Plan';
+            else if (bmi >= 25 && bmi < 30) status = 'Overweight • Recommended: HIIT Cardio + Strength Fat-Loss Plan';
+            else if (bmi >= 30) status = 'High BMI • Recommended: Guided Transformation & Low-Impact Cardio';
+            document.getElementById('bmiStatus').textContent = status;
+        }
+
+        function bookTrialWA(e) {
+            e.preventDefault();
+            const name = document.getElementById('gName').value.trim();
+            const goal = document.getElementById('gGoal').value;
+            const slot = document.getElementById('gSlot').value;
+            const bmi = document.getElementById('bmiScore').textContent;
+
+            const msg = `Hello IronPulse Fitness,%0A%0AI want to claim my FREE 3-Day Trial Pass:%0A• *Name:* ${name}%0A• *Fitness Goal:* ${goal}%0A• *Preferred Slot:* ${slot}%0A• *Calculated BMI:* ${bmi}`;
+            window.open(`https://wa.me{msg}`, '_blank');
+        }
+
+        renderPlans();
+        calcBMI();
+    </script>
+</body>
+
+</html>
